@@ -1,0 +1,15 @@
+{
+  "name": "node",
+  "version": "0.1.0",
+  "detect": { "anyFile": ["package.json"] },
+  "binary": "node",
+  "minVersion": "18.0.0",
+  "lifecycle": {
+    "new":   { "run": "npm init -y" },
+    "run":   { "run": "node {file}" },
+    "test":  { "run": "npm test" },
+    "build": { "run": "npm run build" },
+    "serve": { "run": "npm run dev" }
+  },
+  "capabilities": ["heavy-process"]
+}

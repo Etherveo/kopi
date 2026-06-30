@@ -1,0 +1,15 @@
+{
+  "name": "python",
+  "version": "0.1.0",
+  "detect": { "anyFile": ["requirements.txt", "setup.py", "pyproject.toml"] },
+  "binary": "python3",
+  "minVersion": "3.8.0",
+  "lifecycle": {
+    "new":   { "run": "python3 -m venv .venv && pip install -r requirements.txt" },
+    "run":   { "run": "python3 {file}" },
+    "test":  { "run": "python3 -m pytest" },
+    "build": { "run": "python3 -m build" },
+    "serve": { "run": "python3 -m http.server" }
+  },
+  "capabilities": ["heavy-process"]
+}
