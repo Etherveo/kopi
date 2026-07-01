@@ -204,7 +204,7 @@ func ListRecursive(projectRoot, listPath string) ([]FileEntry, error) {
 	return entries, nil
 }
 
-// FindProjectRoot walks up from startDir looking for a vx.config.json file.
+// FindProjectRoot walks up from startDir looking for a kopi.config.json file.
 // Returns the directory containing it, or an error if not found.
 func FindProjectRoot(startDir string) (string, error) {
 	dir, err := filepath.Abs(startDir)
@@ -213,7 +213,7 @@ func FindProjectRoot(startDir string) (string, error) {
 	}
 
 	for {
-		configPath := filepath.Join(dir, "vx.config.json")
+		configPath := filepath.Join(dir, "kopi.config.json")
 		if _, err := os.Stat(configPath); err == nil {
 			return dir, nil
 		}
@@ -221,7 +221,7 @@ func FindProjectRoot(startDir string) (string, error) {
 		parent := filepath.Dir(dir)
 		if parent == dir {
 			// Reached filesystem root without finding config.
-			return "", fmt.Errorf("no vx.config.json found (not inside a vx project)")
+			return "", fmt.Errorf("no kopi.config.json found (not inside a kopi project)")
 		}
 		dir = parent
 	}

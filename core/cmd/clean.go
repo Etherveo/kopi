@@ -8,7 +8,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/user/vx/internal/crud"
+	"github.com/Etherveo/kopi/internal/crud"
 )
 
 var (

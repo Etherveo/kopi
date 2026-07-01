@@ -1,6 +1,6 @@
 package main
 
-import "github.com/user/vx/cmd"
+import "github.com/Etherveo/kopi/cmd"
 
 func main() {
 	cmd.Execute()

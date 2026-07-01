@@ -1,4 +1,4 @@
-// Package exec provides a naive process executor for vx run.
+// Package exec provides a naive process executor for kopi run.
 // Phase 0: hardcoded extension→runtime mapping (.js→node, .py→python3).
 // Phase 1+ will replace this with the full Adapter Contract.
 //
@@ -99,4 +99,28 @@ func supportedExtensions() string {
 		exts = append(exts, ext)
 	}
 	return strings.Join(exts, ", ")
+}
+
+// RunCommand executes a pre-resolved command (binary + args) in the given
+// working directory. Used by adapter lifecycle verb execution.
+// Stdin/stdout/stderr are passed through directly (ARCHITECTURE.md §8.2).
+func RunCommand(cmdParts []string, workDir string) error {
+	if len(cmdParts) == 0 {
+		return fmt.Errorf("empty command")
+	}
+
+	cmd := exec.Command(cmdParts[0], cmdParts[1:]...)
+	cmd.Stdin = os.Stdin
+	cmd.Stdout = os.Stdout
+	cmd.Stderr = os.Stderr
+	cmd.Dir = workDir
+
+	if err := cmd.Run(); err != nil {
+		if exitErr, ok := err.(*exec.ExitError); ok {
+			return fmt.Errorf("command exited with code %d", exitErr.ExitCode())
+		}
+		return fmt.Errorf("failed to execute %q: %w", cmdParts[0], err)
+	}
+
+	return nil
 }

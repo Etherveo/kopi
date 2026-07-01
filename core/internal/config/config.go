@@ -1,4 +1,4 @@
-// Package config handles loading, validating, and modifying vx.config.json.
+// Package config handles loading, validating, and modifying kopi.config.json.
 package config
 
 import (
@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// Config represents the top-level vx.config.json structure (ARCHITECTURE.md §7).
+// Config represents the top-level kopi.config.json structure (ARCHITECTURE.md §7).
 type Config struct {
 	Name     string          `json:"name"`
 	Version  string          `json:"version"`
@@ -75,9 +75,9 @@ func DefaultConfig(name string) Config {
 	}
 }
 
-// Load reads and parses vx.config.json from the given project root directory.
+// Load reads and parses kopi.config.json from the given project root directory.
 func Load(projectRoot string) (*Config, error) {
-	configPath := filepath.Join(projectRoot, "vx.config.json")
+	configPath := filepath.Join(projectRoot, "kopi.config.json")
 
 	data, err := os.ReadFile(configPath)
 	if err != nil {
@@ -96,9 +96,9 @@ func Load(projectRoot string) (*Config, error) {
 	return &cfg, nil
 }
 
-// Save writes the config as formatted JSON to vx.config.json in the given directory.
+// Save writes the config as formatted JSON to kopi.config.json in the given directory.
 func Save(projectRoot string, cfg *Config) error {
-	configPath := filepath.Join(projectRoot, "vx.config.json")
+	configPath := filepath.Join(projectRoot, "kopi.config.json")
 
 	data, err := json.MarshalIndent(cfg, "", "  ")
 	if err != nil {

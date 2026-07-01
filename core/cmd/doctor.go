@@ -5,7 +5,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/user/vx/internal/platform"
+	"github.com/Etherveo/kopi/internal/platform"
 )
 
 var doctorCmd = &cobra.Command{

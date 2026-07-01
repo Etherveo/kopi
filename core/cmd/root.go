@@ -1,4 +1,4 @@
-// Package cmd defines all cobra CLI commands for vx.
+// Package cmd defines all cobra CLI commands for kopi.
 package cmd
 
 import (
@@ -11,14 +11,19 @@ import (
 const version = "0.1.0-alpha"
 
 var rootCmd = &cobra.Command{
-	Use:   "vx",
-	Short: "vx — cross-language project orchestrator",
-	Long: `vx is a cross-language developer operating layer — part CLI, part project
+	Use:   "kopi",
+	Short: "kopi — cross-language project orchestrator",
+	Long: `kopi is a cross-language developer operating layer — part CLI, part project
 scaffolder, part process orchestrator.
 
 It provides a unified command surface across language ecosystems (Node, Python,
 PHP, etc.) with consistent scaffolding conventions and safety guarantees.`,
 	Version: version,
+	// When invoked with no subcommand, launch the interactive menu.
+	// This matches the legacy laravel-js behavior (node app.js → menu).
+	RunE: func(cmd *cobra.Command, args []string) error {
+		return launchMenu()
+	},
 }
 
 // Execute runs the root command.

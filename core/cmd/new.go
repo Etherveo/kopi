@@ -7,14 +7,14 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/user/vx/internal/config"
-	"github.com/user/vx/internal/crud"
+	"github.com/Etherveo/kopi/internal/config"
+	"github.com/Etherveo/kopi/internal/crud"
 )
 
 var newCmd = &cobra.Command{
 	Use:   "new <name>",
-	Short: "Scaffold a new vx project",
-	Long:  "Creates a new project directory with a default vx.config.json.",
+	Short: "Scaffold a new kopi project",
+	Long:  "Creates a new project directory with a default kopi.config.json.",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		name := args[0]
@@ -56,7 +56,7 @@ var newCmd = &cobra.Command{
 
 		fmt.Printf("✓ Created project %q\n", name)
 		fmt.Printf("  → %s\n", projectDir)
-		fmt.Printf("  → vx.config.json\n")
+		fmt.Printf("  → kopi.config.json\n")
 		fmt.Printf("  → %s/\n", cfg.Core.ScriptsDir)
 		fmt.Printf("  → %s/\n", cfg.Core.CommandsDir)
 		return nil

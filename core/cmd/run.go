@@ -6,9 +6,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/user/vx/internal/config"
-	"github.com/user/vx/internal/crud"
-	"github.com/user/vx/internal/exec"
+	"github.com/Etherveo/kopi/internal/config"
+	"github.com/Etherveo/kopi/internal/crud"
+	"github.com/Etherveo/kopi/internal/exec"
 )
 
 var runCmd = &cobra.Command{
@@ -20,7 +20,7 @@ and executes it using a naive extension→runtime mapping.
 Phase 0: hardcoded mapping (.js→node, .py→python3). Phase 1+ will use the
 full Adapter Contract.
 
-Example: vx run hello → finds scripts/hello.js → runs "node scripts/hello.js"`,
+Example: kopi run hello → finds scripts/hello.js → runs "node scripts/hello.js"`,
 	Args:               cobra.MinimumNArgs(1),
 	DisableFlagParsing: true,
 	RunE: func(cmd *cobra.Command, args []string) error {

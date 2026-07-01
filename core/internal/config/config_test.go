@@ -32,8 +32,8 @@ func TestSaveAndLoad(t *testing.T) {
 	}
 
 	// Verify file exists.
-	if _, err := os.Stat(filepath.Join(dir, "vx.config.json")); os.IsNotExist(err) {
-		t.Fatal("vx.config.json was not created")
+	if _, err := os.Stat(filepath.Join(dir, "kopi.config.json")); os.IsNotExist(err) {
+		t.Fatal("kopi.config.json was not created")
 	}
 
 	// Load it back.
@@ -52,7 +52,7 @@ func TestSaveAndLoad(t *testing.T) {
 
 func TestLoad_MalformedJSON(t *testing.T) {
 	dir := t.TempDir()
-	os.WriteFile(filepath.Join(dir, "vx.config.json"), []byte("{invalid json"), 0644)
+	os.WriteFile(filepath.Join(dir, "kopi.config.json"), []byte("{invalid json"), 0644)
 
 	_, err := Load(dir)
 	if err == nil {

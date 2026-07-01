@@ -1,4 +1,4 @@
-module github.com/user/vx
+module github.com/Etherveo/kopi
 
 go 1.26.4
 

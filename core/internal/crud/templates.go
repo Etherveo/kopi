@@ -21,7 +21,7 @@ var ScriptTemplates = map[string]Template{
 
 /**
  * {{NAME}}
- * Created by vx
+ * Created by kopi
  */
 
 "use strict";
@@ -40,7 +40,7 @@ main();
 		Content: `#!/usr/bin/env python3
 """
 {{NAME}}
-Created by vx
+Created by kopi
 """
 
 

@@ -5,20 +5,20 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/user/vx/internal/config"
-	"github.com/user/vx/internal/crud"
+	"github.com/Etherveo/kopi/internal/config"
+	"github.com/Etherveo/kopi/internal/crud"
 )
 
 var configCmd = &cobra.Command{
 	Use:   "config",
 	Short: "Inspect or edit project configuration",
-	Long:  "Use 'vx config get <key>' or 'vx config set <key> <value>' to manage vx.config.json.",
+	Long:  "Use 'kopi config get <key>' or 'kopi config set <key> <value>' to manage kopi.config.json.",
 }
 
 var configGetCmd = &cobra.Command{
 	Use:   "get <key>",
 	Short: "Get a config value by dot-path",
-	Long:  "Retrieves a value from vx.config.json using dot-path notation (e.g. 'platform.mode').",
+	Long:  "Retrieves a value from kopi.config.json using dot-path notation (e.g. 'platform.mode').",
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		key := args[0]
@@ -46,7 +46,7 @@ var configGetCmd = &cobra.Command{
 var configSetCmd = &cobra.Command{
 	Use:   "set <key> <value>",
 	Short: "Set a config value by dot-path",
-	Long:  "Updates a value in vx.config.json using dot-path notation (e.g. 'platform.mode desktop').",
+	Long:  "Updates a value in kopi.config.json using dot-path notation (e.g. 'platform.mode desktop').",
 	Args:  cobra.ExactArgs(2),
 	RunE: func(cmd *cobra.Command, args []string) error {
 		key := args[0]

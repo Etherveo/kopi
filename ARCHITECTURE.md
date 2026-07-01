@@ -12,7 +12,7 @@
 A few decisions below were left to my judgment because they weren't specified yet. They're called out individually in §14 (Decision Log), but the short list is:
 
 - **Project working name:** `vx` (carried over from the earlier design discussion — every `vx ...` example below is a placeholder; rename freely, it's a global find-and-replace).
-- **Core language:** **Go** (you chose "Go/Rust for performance"; §15-D001 explains why Go specifically).
+- **Core language:** **Go** (you chose "Go/Rust for performance"; §14-D001 explains why Go specifically).
 - **Config format:** JSON (matches the sketch already used in the prior discussion).
 - **CLI framework:** `spf13/cobra` for Go (the de facto standard for multi-subcommand CLIs; well-documented, agent-friendly).
 
@@ -34,7 +34,7 @@ What it explicitly is **not**:
 ## 2. Design Tenets
 
 1. **Core knows nothing language-specific.** Everything Laravel/Django/React-specific lives in an *adapter* or *plugin*, never in core.
-2. **Execution, not communication.** No real inter-language data exchange — confirmed out of scope (see §16).
+2. **Execution, not communication.** No real inter-language data exchange — confirmed out of scope (see §15).
 3. **Every destructive or heavy operation has a guard.** Path-traversal protection and confirmation prompts are core utilities, not something each command reimplements (the prototypes already do this inconsistently — `clear-src.js` has guards, others don't).
 4. **Platform-aware by design.** Desktop is the reference platform. Mobile (Termux/Android) is explicitly a *degraded-by-default, opt-in-to-override* tier — not a silently-different experience.
 5. **CRUD before orchestration.** File/folder primitives ship and stabilize before any cross-language adapter work begins. This is Phase 0 in `ROADMAP.md` — non-negotiable ordering.
@@ -73,7 +73,7 @@ Three layers, strictly ordered by how language-specific they are:
 | **Adapter** | Yes (one language) | No | `node-adapter` knows `npm`/`node`, not React |
 | **Plugin** | Inherits from its adapter | Yes (one framework) | `laravel` plugin knows `composer`/`artisan` |
 
-This three-layer split is the single most important structural decision in this document — it resolves the inconsistencies found in the prototypes (see §15-D002).
+This three-layer split is the single most important structural decision in this document — it resolves the inconsistencies found in the prototypes (see §14-D002).
 
 ## 4. What Goes Where (Core vs. Adapter vs. Plugin)
 
@@ -142,7 +142,7 @@ Mandated to ship **before** any adapter work, per your direction. Every row belo
 | `vx doctor` | Report detected toolchains + current platform tier (**read-only** in Phase 0) | `vx doctor` example from the prior design discussion | ✅ (read-only) |
 | `vx config get\|set` | Inspect/edit the resolved config | New | ✅ |
 
-**Important nuance for the agent:** `make:cmd --lang` and `run` in Phase 0 use a **hardcoded, naive mapping** (`.js` → spawn `node`, `.py` → spawn `python3`) — not the full Adapter Contract from §9. This intentionally lets Phase 0 deliver the exact first use case from the original design discussion ("run a JS script repeatedly without hunting for its path") without waiting on the adapter system. The command names stay stable; only their internals get richer in Phase 1+ (tenet #6).
+**Important nuance for the agent:** `make:cmd --lang` and `run` in Phase 0 use a **hardcoded, naive mapping** (`.js` → spawn `node`, `.py` → spawn `python3`) — not the full Adapter Contract from §8. This intentionally lets Phase 0 deliver the exact first use case from the original design discussion ("run a JS script repeatedly without hunting for its path") without waiting on the adapter system. The command names stay stable; only their internals get richer in Phase 1+ (tenet #6).
 
 ## 7. Configuration Schema (`vx.config.json`)
 
@@ -170,8 +170,8 @@ Mandated to ship **before** any adapter work, per your direction. Every row belo
 }
 ```
 
-- `platform.mode`: `"auto" | "desktop" | "mobile-termux"`. `"auto"` triggers detection (§11). Setting it explicitly always wins over detection.
-- `platform.override.allowMobileUnsafe`: the escape hatch — see §11.
+- `platform.mode`: `"auto" | "desktop" | "mobile-termux"`. `"auto"` triggers detection (§10.2). Setting it explicitly always wins over detection.
+- `platform.override.allowMobileUnsafe`: the escape hatch — see §10.4.
 - `adapters` / `plugins`: populated starting Phase 1.
 
 ## 8. Adapter Contract
@@ -198,7 +198,7 @@ Mandated to ship **before** any adapter work, per your direction. Every row belo
 
 - `detect`: how Core decides a folder "is" a project of this language (extend with more strategies as needed — `anyFile`, later maybe `anyExtension`).
 - `lifecycle`: the **required** verbs every adapter should implement: `new`, `run`, `test`, `build`, `serve`. Extra verbs are allowed but these five are the contract.
-- `capabilities`: capability tags this adapter's operations require (feeds the Platform Guard, §11).
+- `capabilities`: capability tags this adapter's operations require (feeds the Platform Guard, §10).
 
 ### 8.2 Invocation Protocol
 
@@ -298,7 +298,7 @@ Defined now so adapters built in Phase 1–2 don't need rework later: Core owns 
 
 - **Path traversal:** already proven necessary by `clear-src.js`'s own guard — promote to a shared, always-on Core utility, not optional per-command.
 - **Command injection:** any user-supplied value interpolated into a subprocess command string (e.g. `{name}` in a plugin's `lifecycle.new.run`) must be passed as a discrete argument, never shell-string-concatenated.
-- **Plugin trust:** plugins execute arbitrary shell commands by design (that's the point). Until there's a vetted registry (explicitly deferred, §14), installing a plugin should require an explicit confirmation step that says so.
+- **Plugin trust:** plugins execute arbitrary shell commands by design (that's the point). Until there's a vetted registry (explicitly deferred, §15), installing a plugin should require an explicit confirmation step that says so.
 - **Archive hygiene:** `vx archive` should exclude `.env` and common secret-pattern filenames by default, not just `node_modules`/`.git`.
 
 ## 14. Decision Log

@@ -398,8 +398,8 @@ func TestListRecursive_TraversalBlocked(t *testing.T) {
 
 func TestFindProjectRoot_Found(t *testing.T) {
 	root := t.TempDir()
-	// Create a vx.config.json.
-	os.WriteFile(filepath.Join(root, "vx.config.json"), []byte(`{"name":"test"}`), 0644)
+	// Create a kopi.config.json.
+	os.WriteFile(filepath.Join(root, "kopi.config.json"), []byte(`{"name":"test"}`), 0644)
 
 	// Search from a subdirectory.
 	subDir := filepath.Join(root, "a", "b")
@@ -421,7 +421,7 @@ func TestFindProjectRoot_NotFound(t *testing.T) {
 	dir := t.TempDir()
 	_, err := FindProjectRoot(dir)
 	if err == nil {
-		t.Error("expected error when no vx.config.json exists, got nil")
+		t.Error("expected error when no kopi.config.json exists, got nil")
 	}
 }
 
